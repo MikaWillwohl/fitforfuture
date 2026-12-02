@@ -198,7 +198,11 @@ const css = `
     .acc-header{padding:1.1rem 1.2rem}
     .acc-body{padding:0 1.2rem 1.4rem}
     .acc-title{font-size:.92rem;gap:.7rem}
-    .team-card{padding:1.4rem 1rem}
+    .team-grid{gap:.7rem;margin-top:1.2rem}
+    .team-card{display:grid;grid-template-columns:72px 1fr;grid-template-rows:auto auto auto;column-gap:1rem;align-items:center;text-align:left;padding:1rem 1.1rem}
+    .team-card .team-photo,.team-card .team-avatar{width:72px!important;height:72px!important;margin:0;grid-row:1 / 4}
+    .team-card .team-name{margin:0}
+    .team-card a{justify-self:start;margin-top:.35rem!important}
     .gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:.7rem;margin:1.4rem -5vw 0;padding:0 5vw .4rem;-webkit-overflow-scrolling:touch}
     .gallery img{flex:0 0 78%;height:300px;scroll-snap-align:center}
     .kat-filter{flex-wrap:nowrap;overflow-x:auto;margin:0 -5vw 1.2rem;padding:0 5vw .3rem;-webkit-overflow-scrolling:touch}
