@@ -181,6 +181,7 @@ const css = `
     html,body{overflow-x:hidden}
     .news-banner{padding:.65rem 5vw;font-size:.8rem}
     .news-sub{display:block;font-size:.74rem}
+    .news-dot{display:none}
     .news-card{max-width:100%;margin-top:1.4rem}
     .news-card-date{font-size:1.45rem}
     .hero-l{padding:1.8rem 5vw 2rem!important}
@@ -252,7 +253,7 @@ function NewsBanner({ onAnmeldung }) {
   return (
     <button className="news-banner" onClick={onAnmeldung}>
       <span className="news-pill">Neu</span>
-      <span className="news-text"><strong>Workshop-Wochen {WW_LABEL}</strong><span className="news-sub"> · {st.live ? "läuft gerade" : "Anmeldung offen"}</span></span>
+      <span className="news-text"><strong>Workshop-Wochen {WW_LABEL}</strong><span className="news-sub"><span className="news-dot"> · </span>{st.live ? "läuft gerade" : "Anmeldung offen"}</span></span>
       <span className="news-arrow">→</span>
     </button>
   );
@@ -686,6 +687,12 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [successData, setSuccessData] = useState(null);
   const [registrations, setRegistrations] = useState([]);
+  const [showSticky, setShowSticky] = useState(false);
+  useEffect(()=>{
+    const onScroll = () => setShowSticky(window.scrollY > 900);
+    onScroll(); window.addEventListener("scroll", onScroll, {passive:true});
+    return () => window.removeEventListener("scroll", onScroll);
+  },[]);
   const handleSuccess = (data) => { setRegistrations(prev=>[data,...prev]); setSuccessData(data); setPage("success"); };
   useEffect(()=>{ window.scrollTo(0,0); },[page]);
   return (
@@ -733,7 +740,7 @@ export default function App() {
         {page==="mentoring" && <MentoringPage onBack={()=>setPage("home")} />}
         {page==="kooperation" && <KooperationPage onBack={()=>setPage("home")} />}
       </div>
-      {page==="home" && <button className="sticky-cta" onClick={()=>setPage("anmeldung")}>Jetzt anmelden →</button>}
+      {page==="home" && showSticky && <button className="sticky-cta" onClick={()=>setPage("anmeldung")}>Jetzt anmelden →</button>}
     </>
   );
 }
