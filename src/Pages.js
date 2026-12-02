@@ -89,7 +89,7 @@ export function WorkshopPage({ onBack, onAnmeldung }) {
           <div className="ip-steps">
             {[
               ["Klassenvorstellung","Wir stellen FitForFuture zu Beginn des Schuljahres in jeder 8., 9. und 10. Klasse vor – persönlich und auf Augenhöhe."],
-              ["Anmeldung","Schülerinnen und Schüler tragen sich für bis zu 5 Wunschunternehmen ein. So können sie verschiedene Berufsfelder kennenlernen."],
+              ["Anmeldung","Schülerinnen und Schüler wählen drei Wunschbereiche und nehmen an drei Workshops teil. So lernen sie verschiedene Berufsfelder kennen."],
               ["Abholung","Ein FFF-Teammitglied holt die Gruppe an der Schule ab und begleitet sie den gesamten Tag."],
               ["Praxis im Unternehmen","Kein Vortrag – echtes Ausprobieren. Praktische Tätigkeiten, Gespräche mit Azubis und Einblick in den Arbeitsalltag."],
               ["Rückkehr & Feedback","Nach dem Workshop bringen wir die Gruppe zurück. Anschließend füllen alle eine kurze digitale Umfrage aus."],

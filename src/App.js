@@ -156,8 +156,57 @@ const css = `
   .mob-link{font-size:.95rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#1a3a2a;cursor:pointer;border:none;background:none;padding:.85rem 0;border-bottom:1px solid rgba(26,58,42,.07);text-align:left;width:100%;transition:color .15s}
   .mob-link:hover{color:#7ab828}
   .mob-cta{background:#1a3a2a;color:#c8f060;padding:.85rem;border-radius:2rem;font-size:.9rem;font-weight:700;border:none;cursor:pointer;margin-top:.9rem;width:100%}
+  .news-banner{display:flex;align-items:center;gap:.7rem;width:100%;border:none;cursor:pointer;background:${LIME};color:${G};padding:.7rem 5vw;font-family:'Inter',sans-serif;font-size:.86rem;text-align:left}
+  .news-banner:hover{background:#d4f57a}
+  .news-pill{background:${G};color:${LIME};font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:.22rem .55rem;border-radius:2rem;flex-shrink:0}
+  .news-text{flex:1;line-height:1.35}
+  .news-sub{font-weight:500}
+  .news-arrow{font-weight:800;font-size:1.05rem;flex-shrink:0}
+  .news-card{margin-top:1.8rem;background:#fff;border:1.5px solid rgba(122,184,40,.35);border-radius:1.2rem;padding:1.3rem 1.4rem;max-width:440px;box-shadow:0 10px 30px rgba(26,58,42,.08)}
+  .news-card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem}
+  .news-card-label{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#7ab828}
+  .news-card-count{background:${G};color:${LIME};font-size:.72rem;font-weight:700;padding:.25rem .65rem;border-radius:2rem}
+  .news-card-title{font-size:1rem;font-weight:700;color:${G}}
+  .news-card-date{font-size:1.7rem;font-weight:800;color:${G};letter-spacing:-.02em;line-height:1.15;margin:.15rem 0 .7rem}
+  .news-card-facts{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1rem}
+  .news-card-facts span{background:rgba(26,58,42,.06);color:${G};font-size:.74rem;font-weight:600;padding:.3rem .65rem;border-radius:2rem}
+  .news-card-btn{width:100%;background:${G};color:${LIME};border:none;border-radius:2rem;padding:.75rem;font-family:'Inter',sans-serif;font-size:.9rem;font-weight:700;cursor:pointer}
+  .team-photo{border-radius:50%;object-fit:cover;display:block;margin:0 auto 1rem;border:3px solid ${LIME}}
+  .gallery{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:260px 260px;gap:1rem;margin-top:2rem}
+  .gallery img{width:100%;height:100%;object-fit:cover;border-radius:1.2rem}
+  .gallery img:first-child{grid-row:1 / 3}
+  .kat-filter{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.5rem}
+  .sticky-cta{display:none}
   @media(max-width:820px){
     html,body{overflow-x:hidden}
+    .news-banner{padding:.65rem 5vw;font-size:.8rem}
+    .news-sub{display:block;font-size:.74rem}
+    .news-card{max-width:100%;margin-top:1.4rem}
+    .news-card-date{font-size:1.45rem}
+    .hero-l{padding:1.8rem 5vw 2rem!important}
+    .hero-btns{flex-direction:column}
+    .hero-btns button{width:100%;padding:.9rem 1rem}
+    .hero-stats{display:grid!important;grid-template-columns:repeat(3,1fr);gap:.5rem!important;margin-top:1.6rem;padding-top:0;border-top:none}
+    .hero-stats>div{background:#fff;border-radius:.9rem;padding:.8rem .4rem;text-align:center;border:1px solid rgba(26,58,42,.07)}
+    .stat-n{font-size:1.6rem}
+    .stat-l{font-size:.66rem}
+    .hero-r{min-height:300px!important}
+    .hero-quote{font-size:1.15rem}
+    .section-h2{font-size:1.65rem}
+    .section-lead{margin-bottom:1.6rem;font-size:.9rem}
+    .acc-header{padding:1.1rem 1.2rem}
+    .acc-body{padding:0 1.2rem 1.4rem}
+    .acc-title{font-size:.92rem;gap:.7rem}
+    .team-card{padding:1.4rem 1rem}
+    .gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:.7rem;margin:1.4rem -5vw 0;padding:0 5vw .4rem;-webkit-overflow-scrolling:touch}
+    .gallery img{flex:0 0 78%;height:300px;scroll-snap-align:center}
+    .kat-filter{flex-wrap:nowrap;overflow-x:auto;margin:0 -5vw 1.2rem;padding:0 5vw .3rem;-webkit-overflow-scrolling:touch}
+    .kat-filter button{flex-shrink:0}
+    .ec-n{font-size:2.4rem}
+    .stat-card{padding:1.3rem 1rem}
+    .kontakt-right{padding:1.8rem 1.3rem}
+    .sticky-cta{display:block;position:fixed;left:5vw;right:5vw;bottom:calc(1rem + env(safe-area-inset-bottom));z-index:150;background:${G};color:${LIME};border:none;border-radius:2rem;padding:.95rem;font-family:'Inter',sans-serif;font-size:.95rem;font-weight:700;box-shadow:0 10px 30px rgba(26,58,42,.35);cursor:pointer}
+    .has-sticky{padding-bottom:5rem}
     .nav-links{display:none}
     .nav-cta{display:none}
     .hamburger{display:flex}
@@ -184,6 +233,55 @@ const css = `
 `;
 
 const COMPANIES = ["Stadtmüller","ElektroBrenner","Rewe","Agrarmarkt Engert","Köbig","Furniture","Rechtsanwalt","BASF","Back- und Brauhaus Drayß","Autohaus Jakob und Morweiser","Autohaus Kohl","Reisebüro","Immowien","Versicherung","Persönlichkeitsworkshop","Finanzworkshop","Bewerbungscoaching","RhConstruction","Brillenschlange","Caritas","Mittendrin","Kita St. Peter","Sima Bau","Demokratieworkshop","GS Wärmesysteme","Bäcker Blüm","VR Bank","Sparkasse","KVHS Workshops"];
+
+// ── Aktuelle Workshop-Wochen ─────────────────────────────
+const WW_START = new Date(2027,0,18);
+const WW_END = new Date(2027,0,29,23,59);
+const WW_LABEL = "18.–29. Januar 2027";
+function wwStatus() {
+  const now = new Date();
+  if (now > WW_END) return null;
+  if (now >= WW_START) return { live:true, tage:0 };
+  const tage = Math.ceil((WW_START - now) / 86400000);
+  return { live:false, tage };
+}
+
+function NewsBanner({ onAnmeldung }) {
+  const st = wwStatus();
+  if (!st) return null;
+  return (
+    <button className="news-banner" onClick={onAnmeldung}>
+      <span className="news-pill">Neu</span>
+      <span className="news-text"><strong>Workshop-Wochen {WW_LABEL}</strong><span className="news-sub"> · {st.live ? "läuft gerade" : "Anmeldung offen"}</span></span>
+      <span className="news-arrow">→</span>
+    </button>
+  );
+}
+
+function NewsCard({ onAnmeldung }) {
+  const st = wwStatus();
+  if (!st) return null;
+  return (
+    <div className="news-card">
+      <div className="news-card-top">
+        <span className="news-card-label">📣 News</span>
+        <span className="news-card-count">{st.live ? "Läuft gerade" : st.tage===1 ? "noch 1 Tag" : `noch ${st.tage} Tage`}</span>
+      </div>
+      <div className="news-card-title">Neue Workshop-Wochen</div>
+      <div className="news-card-date">{WW_LABEL}</div>
+      <div className="news-card-facts">
+        <span>3 Workshops pro Person</span><span>5 Bereiche + eigener Wunsch</span>
+      </div>
+      <button className="news-card-btn" onClick={onAnmeldung}>Jetzt Platz sichern →</button>
+    </div>
+  );
+}
+
+function Avatar({ src, initial, size }) {
+  const [ok, setOk] = useState(!!src);
+  if (src && ok) return <img src={src} alt="" onError={()=>setOk(false)} className="team-photo" style={{width:size,height:size}} />;
+  return <div className="team-avatar" style={{width:size,height:size}}>{initial}</div>;
+}
 
 function AccordionItem({ icon, title, children, id }) {
   const [open, setOpen] = useState(false);
@@ -218,7 +316,7 @@ function CompanyGrid() {
   const filtered = aktiv === "Alle" ? COMPANY_DATA : COMPANY_DATA.filter(c => c.kategorie === aktiv);
   return (
     <div>
-      <div style={{display:"flex",flexWrap:"wrap",gap:".5rem",marginBottom:"1.5rem"}}>
+      <div className="kat-filter">
         {KATEGORIEN.map(k=>(
           <button key={k} onClick={()=>setAktiv(k)} style={{padding:".35rem .9rem",borderRadius:"2rem",fontSize:".78rem",fontWeight:600,border:"1.5px solid",borderColor:aktiv===k?"#1a3a2a":"rgba(26,58,42,.15)",background:aktiv===k?"#1a3a2a":"#fff",color:aktiv===k?"#c8f060":"#6b6b5a",cursor:"pointer",transition:"all .18s"}}>{k}</button>
         ))}
@@ -259,6 +357,7 @@ function HomePage({ onAnmeldung, onPage }) {
             <button className="btn-primary" onClick={onAnmeldung}>Jetzt anmelden →</button>
             <button className="btn-secondary" onClick={() => document.getElementById("sec-programm")?.scrollIntoView({behavior:"smooth"})}>Unser Programm</button>
           </div>
+          <NewsCard onAnmeldung={onAnmeldung} />
           <div className="hero-stats">
             <div><div className="stat-n">30<span>+</span></div><div className="stat-l">Partnerunternehmen</div></div>
             <div><div className="stat-n">280<span>+</span></div><div className="stat-l">Schüler erreicht</div></div>
@@ -280,12 +379,12 @@ function HomePage({ onAnmeldung, onPage }) {
         <p className="section-lead">FitForFuture besteht aus drei Säulen – klappe auf um mehr zu erfahren.</p>
         <div className="accordion">
           <AccordionItem icon="🏭" title="Unternehmens-Workshops" id="acc-workshop">
-            <p className="acc-text">Zu Beginn des Schuljahres stellen wir uns in jeder Klasse vor und erklären das Projekt. Danach können sich Schülerinnen und Schüler für bis zu 5 Unternehmen anmelden. Wir holen sie von der Schule ab, begleiten sie den ganzen Tag und bringen sie wieder zurück.</p>
+            <p className="acc-text">Zu Beginn des Schuljahres stellen wir uns in jeder Klasse vor und erklären das Projekt. Danach wählen Schülerinnen und Schüler ihre drei Wunschbereiche und nehmen an drei Workshops teil. Wir holen sie von der Schule ab, begleiten sie den ganzen Tag und bringen sie wieder zurück.</p>
             <p className="acc-text">Keine Firmenbesichtigung – sondern echte Praxis: Werkzeuge anfassen, mit Azubis reden, selbst ausprobieren. Weil man nur so herausfindet, ob ein Beruf wirklich passt.</p>
             <img className="acc-photo" src="/foto4.jpg" alt="Workshop" />
             <div className="acc-steps">
               <span className="acc-step">Klassenvorstellung</span>
-              <span className="acc-step">Anmeldung (max. 5)</span>
+              <span className="acc-step">Anmeldung (3 Wünsche)</span>
               <span className="acc-step">Abholung an der Schule</span>
               <span className="acc-step">Praxis im Unternehmen</span>
               <span className="acc-step">Rückkehr & Feedback</span>
@@ -317,7 +416,7 @@ function HomePage({ onAnmeldung, onPage }) {
           </AccordionItem>
           <AccordionItem icon="📊" title="Über das Projekt">
             <p className="acc-text">FitForFuture wurde von drei Freunden gegründet, die gemeinsam die Grundschule besucht und 2023 ihr Abitur in Lampertheim absolviert haben. Dank der Unterstützung von Rüdiger Engert und der Bürgerstiftung Bürstadt konnten wir unser Herzensprojekt umsetzen.</p>
-            <p className="acc-text">Im ersten Zyklus 2025 haben wir 18 Workshops mit über 400 Anmeldungen bei rund 280 Schülerinnen und Schülern durchgeführt. Ein zweiter Zyklus folgt direkt nach den Osterferien.</p>
+            <p className="acc-text">Im ersten Zyklus 2025 haben wir 18 Workshops mit über 400 Anmeldungen bei rund 280 Schülerinnen und Schülern durchgeführt. Die nächsten Workshop-Wochen finden vom 18. bis 29. Januar 2027 statt.</p>
             <img className="acc-photo" src="/foto1.jpg" alt="Präsentation" style={{marginTop:"1rem"}} />
           </AccordionItem>
         </div>
@@ -328,9 +427,9 @@ function HomePage({ onAnmeldung, onPage }) {
         <h2 className="section-h2">Das <em style={{fontStyle:"italic"}}>Team</em></h2>
         <p className="section-lead">Drei Freunde aus Bürstadt, die etwas verändern wollen – und 14 Teammitglieder, die das möglich machen.</p>
         <div className="team-grid">
-          {[["M","Mika Willwohl","https://www.linkedin.com/in/mika-willwohl-7b0b98193"],["B","Mika Back","https://www.linkedin.com/in/mika-back-057b47286"],["L","Luigi Imperato","https://www.linkedin.com/in/luigi-flavio-imperato-2462292a9"]].map(([a,n,r])=>(
+          {[["M","Mika Willwohl","https://www.linkedin.com/in/mika-willwohl-7b0b98193","/team/mika-willwohl.jpg"],["B","Mika Back","https://www.linkedin.com/in/mika-back-057b47286","/team/mika-back.jpg"],["L","Luigi Imperato","https://www.linkedin.com/in/luigi-flavio-imperato-2462292a9","/team/luigi-imperato.jpg"]].map(([a,n,r,img])=>(
             <div className="team-card" key={n}>
-              <div className="team-avatar">{a}</div>
+              <Avatar src={img} initial={a} size={96} />
               <div className="team-name">{n}</div>
               <div className="team-role">Gründer</div>
               {r && <a href={r} target="_blank" rel="noopener noreferrer" style={{display:"inline-block",marginTop:".6rem",background:"#0077b5",color:"#fff",padding:".3rem .8rem",borderRadius:"2rem",fontSize:".75rem",fontWeight:600,textDecoration:"none"}}>LinkedIn →</a>}
@@ -367,12 +466,12 @@ function HomePage({ onAnmeldung, onPage }) {
       <div className="section">
         <div className="section-label">Einblicke</div>
         <h2 className="section-h2">FitForFuture <em style={{fontStyle:"italic"}}>in Aktion</em></h2>
-        <div style={{display:"grid",gridTemplateColumns:"1fr 1fr 1fr",gridTemplateRows:"260px 260px",gap:"1rem",marginTop:"2rem"}}>
-          <img src="/F.jpg" alt="FitForFuture Workshop" style={{width:"100%",height:"100%",objectFit:"cover",borderRadius:"1.2rem",gridRow:"1 / 3"}} />
-          <img src="/rewe.jpg" alt="REWE Workshop" style={{width:"100%",height:"100%",objectFit:"cover",borderRadius:"1.2rem"}} />
-          <img src="/Lui.jpg" alt="Team" style={{width:"100%",height:"100%",objectFit:"cover",borderRadius:"1.2rem"}} />
-          <img src="/ger.jpg" alt="Workshop Praxis" style={{width:"100%",height:"100%",objectFit:"cover",borderRadius:"1.2rem"}} />
-          <img src="/foto4.jpg" alt="Praxis" style={{width:"100%",height:"100%",objectFit:"cover",borderRadius:"1.2rem"}} />
+        <div className="gallery">
+          <img src="/F.jpg" alt="FitForFuture Workshop" loading="lazy" />
+          <img src="/rewe.jpg" alt="REWE Workshop" loading="lazy" />
+          <img src="/Lui.jpg" alt="Team" loading="lazy" />
+          <img src="/ger.jpg" alt="Workshop Praxis" loading="lazy" />
+          <img src="/foto4.jpg" alt="Praxis" loading="lazy" />
         </div>
       </div>
 
@@ -434,7 +533,7 @@ function HomePage({ onAnmeldung, onPage }) {
           <img src="/logo.png" alt="Logo" style={{height:"1.8rem"}} />
           <span style={{fontFamily:"'Inter',sans-serif",color:"#fff",fontSize:"1.1rem"}}>FitForFuture</span>
         </div>
-        <div style={{fontSize:".78rem",color:"rgba(255,255,255,.35)"}}>© 2025 FitForFuture · Bürstadt · Unterstützt durch Bürgerstiftung Bürstadt</div>
+        <div style={{fontSize:".78rem",color:"rgba(255,255,255,.35)"}}>© {new Date().getFullYear()} FitForFuture · Bürstadt · Unterstützt durch Bürgerstiftung Bürstadt</div>
       </div>
     </div>
   );
@@ -619,10 +718,12 @@ export default function App() {
         <button className="mob-link" onClick={function(){setPage("workshops");setMenuOpen(false);}}>Workshops</button>
         <button className="mob-link" onClick={function(){setPage("beyond");setMenuOpen(false);}}>Beyond School</button>
         <button className="mob-link" onClick={function(){setPage("mentoring");setMenuOpen(false);}}>Mentoring</button>
+        <button className="mob-link" onClick={function(){setPage("kooperation");setMenuOpen(false);}}>Kooperationen</button>
         <button className="mob-link" onClick={function(){setPage("home");setMenuOpen(false);setTimeout(function(){var el=document.getElementById("sec-kontakt");if(el)el.scrollIntoView({behavior:"smooth"});},150);}}>Kontakt</button>
         <button className="mob-cta" onClick={function(){setPage("anmeldung");setMenuOpen(false);}}>Jetzt anmelden</button>
       </div>
-      <div className="page">
+      <div className={"page"+(page==="home"?" has-sticky":"")}>
+        {page!=="anmeldung" && page!=="success" && page!=="admin" && <NewsBanner onAnmeldung={()=>setPage("anmeldung")} />}
         {page==="home" && <HomePage onAnmeldung={()=>setPage("anmeldung")} onPage={setPage} />}
         {page==="anmeldung" && <Anmeldung onSuccess={handleSuccess} />}
         {page==="success" && successData && <SuccessScreen data={successData} onBack={()=>setPage("home")} />}
@@ -632,6 +733,7 @@ export default function App() {
         {page==="mentoring" && <MentoringPage onBack={()=>setPage("home")} />}
         {page==="kooperation" && <KooperationPage onBack={()=>setPage("home")} />}
       </div>
+      {page==="home" && <button className="sticky-cta" onClick={()=>setPage("anmeldung")}>Jetzt anmelden →</button>}
     </>
   );
 }
