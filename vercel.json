@@ -2,5 +2,9 @@
   "crons": [{
     "path": "/api/ping",
     "schedule": "0 10 * * 1"
-  }]
+  }],
+  "rewrites": [
+    { "source": "/anmeldung", "destination": "/index.html" },
+    { "source": "/anmeldung/", "destination": "/index.html" }
+  ]
 }

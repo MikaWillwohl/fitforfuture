@@ -687,7 +687,16 @@ function Nav({ setPage }) {
 }
 
 export default function App() {
-  const [page, setPage] = useState("home");
+  // Direktlink fitforfuture.art/anmeldung (z.B. aus dem QR-Code) öffnet sofort das Formular
+  const [page, setPage] = useState(() => {
+    const p = window.location.pathname.replace(/\/+$/, "").toLowerCase();
+    return p === "/anmeldung" || window.location.hash === "#anmeldung" ? "anmeldung" : "home";
+  });
+  useEffect(()=>{
+    const onAnm = window.location.pathname.replace(/\/+$/, "").toLowerCase() === "/anmeldung";
+    if (page === "anmeldung" && !onAnm) window.history.replaceState(null, "", "/anmeldung");
+    else if (page !== "anmeldung" && onAnm) window.history.replaceState(null, "", "/");
+  },[page]);
   const [menuOpen, setMenuOpen] = useState(false);
   const [successData, setSuccessData] = useState(null);
   const [registrations, setRegistrations] = useState([]);
