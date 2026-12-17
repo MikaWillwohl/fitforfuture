@@ -372,7 +372,7 @@ function HomePage({ onAnmeldung, onPage }) {
           </div>
           <NewsCard onAnmeldung={onAnmeldung} />
           <div className="hero-stats">
-            <div><div className="stat-n">30<span>+</span></div><div className="stat-l">Partnerunternehmen</div></div>
+            <div><div className="stat-n">40<span>+</span></div><div className="stat-l">Partnerunternehmen</div></div>
             <div><div className="stat-n">280<span>+</span></div><div className="stat-l">Schüler erreicht</div></div>
             <div><div className="stat-n">17</div><div className="stat-l">Teammitglieder</div></div>
           </div>
@@ -404,8 +404,8 @@ function HomePage({ onAnmeldung, onPage }) {
             </div>
             <div className="acc-highlights" style={{marginTop:"1.2rem"}}>
               <div className="acc-hl"><div className="acc-hl-num">18</div><div className="acc-hl-l">Workshops 2025</div></div>
-              <div className="acc-hl"><div className="acc-hl-num">5–8</div><div className="acc-hl-l">SuS pro Gruppe</div></div>
-              <div className="acc-hl"><div className="acc-hl-num">30+</div><div className="acc-hl-l">Partnerunternehmen</div></div>
+              <div className="acc-hl"><div className="acc-hl-num">3–8</div><div className="acc-hl-l">Schüler pro Gruppe</div></div>
+              <div className="acc-hl"><div className="acc-hl-num">40+</div><div className="acc-hl-l">Partnerunternehmen</div></div>
             </div>
           </AccordionItem>
           <AccordionItem icon="✨" title="Beyond-School-Workshops" id="acc-beyond">
@@ -471,7 +471,7 @@ function HomePage({ onAnmeldung, onPage }) {
 
       <div className="section warm">
         <div className="section-label">Unsere Partner</div>
-        <h2 className="section-h2">30+ Unternehmen <em style={{fontStyle:"italic"}}>aus Bürstadt</em></h2>
+        <h2 className="section-h2">40+ Unternehmen <em style={{fontStyle:"italic"}}>aus der Region</em></h2>
         <p className="section-lead">Lokale Betriebe die ausbilden, duale Studiengänge anbieten und echte Chancen eröffnen – direkt vor der Haustür.</p>
         <CompanyGrid />
       </div>
@@ -493,9 +493,9 @@ function HomePage({ onAnmeldung, onPage }) {
         <h2 className="section-h2">Was wir bisher <em style={{fontStyle:"italic"}}>erreicht haben</em></h2>
         <div className="stats-row">
           <div className="stat-card accent"><div className="ec-n">18</div><div className="ec-l">Workshops Zyklus 1 / 2025</div></div>
-          <div className="stat-card"><div className="ec-n">400+</div><div className="ec-l">Anmeldungen von SuS</div></div>
-          <div className="stat-card"><div className="ec-n">280</div><div className="ec-l">Teilnehmende Schüler</div></div>
-          <div className="stat-card"><div className="ec-n">30+</div><div className="ec-l">Partnerunternehmen</div></div>
+          <div className="stat-card"><div className="ec-n">400+</div><div className="ec-l">Anmeldungen seit 2024</div></div>
+          <div className="stat-card"><div className="ec-n">280+</div><div className="ec-l">Teilnehmende Schüler</div></div>
+          <div className="stat-card"><div className="ec-n">40+</div><div className="ec-l">Partnerunternehmen</div></div>
         </div>
         <div className="winwin">
           <div className="winwin-text" style={{flex:1}}>
@@ -551,7 +551,7 @@ function HomePage({ onAnmeldung, onPage }) {
           <img src="/logo-f3-dunkel.svg" alt="FitForFuture Logo" style={{height:"2.4rem"}} />
           <span style={{fontFamily:"'Inter',sans-serif",color:"#fff",fontSize:"1.1rem",fontWeight:800}}>FitForFuture<span style={{display:"block",fontSize:".76rem",fontWeight:600,color:"rgba(255,255,255,.6)",marginTop:".15rem"}}>Aus kein Plan wird <span style={{color:LIME}}>mein Plan.</span></span></span>
         </div>
-        <div style={{fontSize:".78rem",color:"rgba(255,255,255,.6)"}}>© {new Date().getFullYear()} FitForFuture · Bürstadt · Unterstützt durch Bürgerstiftung Bürstadt</div>
+        <div style={{fontSize:".78rem",color:"rgba(255,255,255,.6)"}}>© {new Date().getFullYear()} FitForFuture · Bürstadt · Unterstützt durch Bürgerstiftung Bürstadt · <button onClick={()=>onPage("admin")} style={{background:"none",border:"none",padding:0,font:"inherit",color:"inherit",textDecoration:"underline",cursor:"pointer"}}>Team-Login</button></div>
       </div>
     </div>
   );
@@ -574,24 +574,37 @@ function SuccessScreen({ data, onBack }) {
   );
 }
 
-const ADMIN_PW = "fff2025";
 function AdminPage({ registrations }) {
   const [authed, setAuthed] = useState(false);
+  const [email, setEmail] = useState("");
   const [pw, setPw] = useState("");
-  const [pwErr, setPwErr] = useState(false);
+  const [loginErr, setLoginErr] = useState("");
+  const [busy, setBusy] = useState(false);
   const [search, setSearch] = useState("");
   const [dbRegs, setDbRegs] = useState([]);
   const [statuses, setStatuses] = useState({});
 
+  // Anmeldung läuft über persönliche Konten in Supabase Auth, kein Passwort im Code
   useEffect(() => {
-    if (authed) {
-      supabase.from("anmeldungen").select("*").order("id",{ascending:false}).then(({data})=>{
-        if (data) setDbRegs(data);
-      });
-    }
+    supabase.auth.getSession().then(({data})=>setAuthed(!!data?.session));
+    const { data } = supabase.auth.onAuthStateChange((_e, session)=>setAuthed(!!session));
+    return () => data.subscription.unsubscribe();
+  }, []);
+
+  useEffect(() => {
+    if (!authed) { setDbRegs([]); return; }
+    supabase.from("anmeldungen").select("*").order("id",{ascending:false}).then(({data})=>{
+      if (data) setDbRegs(data);
+    });
   }, [authed]);
 
-  const login = () => { if (pw===ADMIN_PW){setAuthed(true);setPwErr(false);}else{setPwErr(true);} };
+  const login = async () => {
+    if (!email.trim() || !pw) { setLoginErr("Bitte E-Mail und Passwort eingeben."); return; }
+    setBusy(true); setLoginErr("");
+    const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password: pw });
+    setBusy(false); setPw("");
+    if (error) setLoginErr("E-Mail oder Passwort stimmt nicht.");
+  };
 
   if (!authed) return (
     <div className="page" style={{display:"flex",alignItems:"center",justifyContent:"center"}}>
@@ -599,11 +612,13 @@ function AdminPage({ registrations }) {
         <div style={{fontSize:"3rem",marginBottom:"1.2rem"}}>🔒</div>
         <h2 style={{fontFamily:"'Inter',sans-serif",fontSize:"1.8rem",color:G,marginBottom:".5rem"}}>Admin-Bereich</h2>
         <p style={{fontSize:".88rem",color:MUTED,marginBottom:"1.5rem"}}>Nur für FitForFuture-Team.</p>
-        <input type="password" placeholder="Passwort" value={pw}
-          onChange={e=>{setPw(e.target.value);setPwErr(false);}} onKeyDown={e=>e.key==="Enter"&&login()}
-          style={{width:"100%",padding:".7rem 1rem",border:"1.5px solid rgba(26,58,42,.2)",borderRadius:".7rem",fontFamily:"'Inter',sans-serif",fontSize:"1rem",color:G,background:"#fff",outline:"none",textAlign:"center",letterSpacing:".1em",marginBottom:".8rem"}}/>
-        {pwErr && <div style={{fontSize:".8rem",color:"#c0392b",marginBottom:".8rem"}}>Falsches Passwort.</div>}
-        <button onClick={login} style={{width:"100%",padding:".75rem",background:G,color:LIME,border:"none",borderRadius:".7rem",fontFamily:"'Inter',sans-serif",fontSize:".92rem",fontWeight:700,cursor:"pointer"}}>Einloggen</button>
+        {[["email","E-Mail",email,setEmail,"username"],["password","Passwort",pw,setPw,"current-password"]].map(([type,ph,val,set,ac])=>(
+          <input key={type} type={type} placeholder={ph} aria-label={ph} autoComplete={ac} value={val}
+            onChange={e=>{set(e.target.value);setLoginErr("");}} onKeyDown={e=>e.key==="Enter"&&login()}
+            style={{width:"100%",padding:".7rem 1rem",border:"1.5px solid rgba(26,58,42,.2)",borderRadius:".7rem",fontFamily:"'Inter',sans-serif",fontSize:"1rem",color:G,background:"#fff",marginBottom:".8rem"}}/>
+        ))}
+        {loginErr && <div role="alert" style={{fontSize:".8rem",color:"#c0392b",marginBottom:".8rem"}}>{loginErr}</div>}
+        <button onClick={login} disabled={busy} style={{width:"100%",padding:".75rem",background:G,color:LIME,border:"none",borderRadius:".7rem",fontFamily:"'Inter',sans-serif",fontSize:".92rem",fontWeight:700,cursor:"pointer"}}>{busy?"Einen Moment …":"Einloggen"}</button>
       </div>
     </div>
   );
@@ -618,7 +633,7 @@ function AdminPage({ registrations }) {
     <div className="page" style={{padding:"1.5rem 5vw 4rem"}}>
       <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",marginBottom:"2rem",flexWrap:"wrap",gap:"1rem"}}>
         <div style={{fontFamily:"'Inter',sans-serif",fontSize:"1.8rem",color:G}}>Dashboard</div>
-        <button onClick={()=>setAuthed(false)} style={{background:"transparent",border:"1px solid rgba(26,58,42,.2)",color:MUTED,padding:".4rem .9rem",borderRadius:".5rem",fontSize:".8rem",cursor:"pointer"}}>Ausloggen</button>
+        <button onClick={()=>supabase.auth.signOut()} style={{background:"transparent",border:"1px solid rgba(26,58,42,.2)",color:MUTED,padding:".4rem .9rem",borderRadius:".5rem",fontSize:".8rem",cursor:"pointer"}}>Ausloggen</button>
       </div>
       <div style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:"1rem",marginBottom:"2rem"}}>
         <div style={{background:G,borderRadius:"1rem",padding:"1.4rem"}}><div style={{fontSize:"2.4rem",color:LIME}}>{allRegs.length}</div><div style={{fontSize:".75rem",color:"rgba(255,255,255,.55)"}}>Anmeldungen</div></div>
@@ -629,7 +644,7 @@ function AdminPage({ registrations }) {
         style={{padding:".5rem .9rem",border:"1.5px solid rgba(26,58,42,.15)",borderRadius:".6rem",fontFamily:"'Inter',sans-serif",fontSize:".85rem",color:G,background:"#fff",outline:"none",marginBottom:"1.2rem",minWidth:"200px"}}/>
       <div style={{background:"#fff",borderRadius:"1.2rem",border:"1px solid rgba(26,58,42,.07)",overflow:"hidden"}}>
         {filtered.length===0?(
-          <div style={{padding:"4rem",textAlign:"center",color:MUTED}}>Noch keine Anmeldungen.</div>
+          <div style={{padding:"4rem",textAlign:"center",color:MUTED}}>Keine Anmeldungen sichtbar. Entweder gibt es noch keine, oder dein Konto ist noch nicht freigeschaltet.</div>
         ):(
           <table style={{width:"100%",borderCollapse:"collapse"}}>
             <thead><tr style={{background:G}}>

@@ -70,13 +70,13 @@ export function WorkshopPage({ onBack, onAnmeldung }) {
         <div className="ip-highlight-row">
           <div className="ip-hl"><div className="ip-hl-n">18</div><div className="ip-hl-l">Workshops im ersten Zyklus 2025</div></div>
           <div className="ip-hl"><div className="ip-hl-n">280+</div><div className="ip-hl-l">Schülerinnen & Schüler erreicht</div></div>
-          <div className="ip-hl"><div className="ip-hl-n">30+</div><div className="ip-hl-l">Partnerunternehmen in Bürstadt</div></div>
+          <div className="ip-hl"><div className="ip-hl-n">40+</div><div className="ip-hl-l">Partnerunternehmen in der Region</div></div>
         </div>
 
         <div className="ip-section">
           <h2 className="ip-section-title">Warum <em>kein Berufstag</em> wie jeder andere</h2>
           <p className="ip-text">Jobmessen und Infotage haben einen Platz – aber sie reichen nicht. Schülerinnen und Schüler sitzen, hören zu und vergessen. Was bleibt, ist das Gefühl: <strong>Das war nicht für mich relevant.</strong></p>
-          <p className="ip-text">FitForFuture macht das anders. Kleine Gruppen von 5–8 Schülern gehen direkt in die Betriebe – nicht als Zuschauer, sondern als Teilnehmer. Sie packen mit an, reden mit Azubis auf Augenhöhe und erleben, wie ein Arbeitstag wirklich aussieht.</p>
+          <p className="ip-text">FitForFuture macht das anders. Kleine Gruppen von 3–8 Schülern gehen direkt in die Betriebe – nicht als Zuschauer, sondern als Teilnehmer. Sie packen mit an, reden mit Azubis auf Augenhöhe und erleben, wie ein Arbeitstag wirklich aussieht.</p>
         </div>
 
         <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gridTemplateRows:"300px 300px",gap:"1rem",margin:"2rem 0"}}>
