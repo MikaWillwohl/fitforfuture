@@ -15,7 +15,7 @@ const CLUSTER = [
 ];
 const ANZAHL = 3;
 const SCHULARTEN = ["Hauptschule","Realschule","Gymnasium"];
-const G="#1a3a2a",LIME="#c8f060",CREAM="#f5f0e8",MUTED="#6b6b5a";
+const G="#1a3a2a",LIME="#c8f060",CREAM="#f5f5f7",MUTED="#6e6e73";
 
 export default function Anmeldung({ onSuccess }) {
   const [vorname, setVorname] = useState("");
@@ -66,7 +66,7 @@ export default function Anmeldung({ onSuccess }) {
   return (
     <div style={{background:CREAM,minHeight:"100vh",paddingTop:"4.5rem"}}>
       <div style={{maxWidth:680,margin:"0 auto",padding:"3rem 2rem 6rem"}}>
-        <h1 style={{fontFamily:"'Inter',sans-serif",fontSize:"2.4rem",color:G,marginBottom:".6rem"}}>Workshop-<em style={{fontStyle:"italic",color:"#7ab828"}}>Anmeldung</em></h1>
+        <h1 style={{fontFamily:"'Inter',sans-serif",fontSize:"2.4rem",color:G,marginBottom:".6rem"}}>Workshop-<em style={{fontStyle:"normal",color:"#0b8a4a"}}>Anmeldung</em></h1>
         <p style={{fontSize:".95rem",color:MUTED,lineHeight:1.65,marginBottom:"2.5rem"}}>
           Du nimmst an <strong>drei Workshops</strong> teil. Wähle dafür <strong>3 Bereiche</strong>, die dich interessieren, in deiner Wunsch-Reihenfolge. Welche Unternehmen du besuchst, teilen wir nach dem Anmeldeschluss zu.
         </p>
@@ -98,7 +98,7 @@ export default function Anmeldung({ onSuccess }) {
                     <span style={{fontSize:"1.5rem",flexShrink:0}}>{icon}</span>
                     <span style={{flex:1}}>
                       <span style={{display:"block",fontWeight:700,fontSize:".92rem",color:aktiv?LIME:G}}>{name}</span>
-                      <span style={{display:"block",fontSize:".78rem",color:aktiv?"rgba(245,240,232,.7)":MUTED,marginTop:".15rem"}}>{text}</span>
+                      <span style={{display:"block",fontSize:".78rem",color:aktiv?"rgba(255,255,255,.7)":MUTED,marginTop:".15rem"}}>{text}</span>
                     </span>
                     <span style={{width:"1.8rem",height:"1.8rem",borderRadius:"50%",border:`1.5px solid ${aktiv?LIME:"rgba(26,58,42,.25)"}`,background:aktiv?LIME:"transparent",color:G,display:"flex",alignItems:"center",justifyContent:"center",fontSize:".78rem",fontWeight:700,flexShrink:0}}>{aktiv?`${pos+1}.`:""}</span>
                   </button>

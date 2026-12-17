@@ -1,15 +1,15 @@
 import React from "react";
-const G="#1a3a2a",LIME="#c8f060",CREAM="#f5f0e8",WARM="#e8d8c0",MUTED="#6b6b5a";
+const G="#1a3a2a",LIME="#c8f060",CREAM="#f5f5f7",WARM="#ffffff",MUTED="#6e6e73";
 const pageCss = `
   .inner-page{padding-top:4.5rem;min-height:100vh;background:${CREAM}}
   .ip-hero{background:${G};padding:5rem 8vw 4rem;position:relative;overflow:hidden}
-  .ip-hero-deco{position:absolute;top:-80px;right:-80px;width:400px;height:400px;border-radius:50%;border:1px solid rgba(200,240,96,.08)}
+  .ip-hero-deco{position:absolute;top:50%;right:6vw;width:230px;height:322px;transform:translateY(-50%);background:url(/logo-f.svg) center/contain no-repeat}
   .ip-label{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(200,240,96,.6);margin-bottom:1rem}
-  .ip-h1{font-family:'Inter',sans-serif;font-size:clamp(2.5rem,5vw,5rem);color:${CREAM};line-height:1.08;letter-spacing:-.02em;margin-bottom:1.2rem;font-weight:800}
-  .ip-h1 em{font-style:italic;color:${LIME}}
-  .ip-lead{font-size:1.05rem;line-height:1.75;color:rgba(245,240,232,.65);max-width:55ch}
+  .ip-h1{font-family:'Inter',sans-serif;font-size:clamp(2.5rem,5vw,5rem);color:#fff;line-height:1.08;letter-spacing:-.02em;margin-bottom:1.2rem;font-weight:800}
+  .ip-h1 em{font-style:normal;color:${LIME}}
+  .ip-lead{font-size:1.05rem;line-height:1.75;color:rgba(255,255,255,.65);max-width:55ch}
   .ip-body{padding:4rem 8vw}
-  .ip-back{display:inline-flex;align-items:center;gap:.4rem;font-size:.82rem;font-weight:600;color:rgba(245,240,232,.5);cursor:pointer;border:none;background:none;margin-bottom:2rem;letter-spacing:.04em;text-transform:uppercase}
+  .ip-back{display:inline-flex;align-items:center;gap:.4rem;font-size:.82rem;font-weight:600;color:rgba(255,255,255,.5);cursor:pointer;border:none;background:none;margin-bottom:2rem;letter-spacing:.04em;text-transform:uppercase}
   .ip-back:hover{color:${LIME}}
   .koop-card{background:#fff;border-radius:1.4rem;padding:2.5rem;margin-bottom:2rem;border:1px solid rgba(26,58,42,.08);display:grid;grid-template-columns:1fr 2fr;gap:3rem;align-items:start}
   .koop-logo-box{background:${G};border-radius:1rem;padding:2rem;text-align:center;display:flex;flex-direction:column;align-items:center;gap:1rem}
@@ -19,16 +19,18 @@ const pageCss = `
   .koop-link{display:inline-flex;align-items:center;gap:.4rem;background:${LIME};color:${G};padding:.5rem 1rem;border-radius:2rem;font-size:.8rem;font-weight:700;text-decoration:none;margin-top:1rem;transition:all .2s}
   .koop-link:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(200,240,96,.4)}
   .koop-title{font-size:1.4rem;font-weight:800;color:${G};margin-bottom:.5rem}
-  .koop-role{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#7ab828;margin-bottom:1rem}
+  .koop-role{font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#0b8a4a;margin-bottom:1rem}
   .koop-text{font-size:.92rem;line-height:1.8;color:${MUTED};margin-bottom:1rem}
   .koop-text strong{color:${G}}
   .koop-facts{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.2rem}
   .koop-fact{background:rgba(26,58,42,.05);border-radius:.5rem;padding:.4rem .8rem;font-size:.78rem;font-weight:600;color:${G}}
   .person-card{background:${G};border-radius:1rem;padding:1.5rem;margin-top:1.5rem;display:flex;gap:1.2rem;align-items:flex-start}
   .person-avatar{background:${LIME};color:${G};width:2.8rem;height:2.8rem;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1rem;flex-shrink:0}
-  .person-name{font-weight:700;color:${CREAM};font-size:.95rem}
+  .person-name{font-weight:700;color:#fff;font-size:.95rem}
   .person-role{font-size:.78rem;color:rgba(200,240,96,.6);margin-top:.2rem}
-  .person-text{font-size:.82rem;color:rgba(245,240,232,.55);line-height:1.6;margin-top:.5rem}
+  .person-text{font-size:.82rem;color:rgba(255,255,255,.55);line-height:1.6;margin-top:.5rem}
+  @media(min-width:1001px){.ip-h1,.ip-lead{max-width:calc(100% - 290px)}}
+  @media(max-width:1000px){.ip-hero-deco{display:none}}
   @media(max-width:820px){.koop-card{grid-template-columns:1fr}}
 `;
 export default function KooperationPage({ onBack }) {

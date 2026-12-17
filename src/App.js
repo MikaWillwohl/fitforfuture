@@ -53,28 +53,28 @@ const TEAM_MEMBERS = [
   {name:"Luca Ost",li:null},
 ];
 
-const G="#1a3a2a",LIME="#c8f060",CREAM="#f5f0e8",WARM="#e8d8c0",MUTED="#6b6b5a";
+const G="#1a3a2a",LIME="#c8f060",CREAM="#f5f5f7",WARM="#ffffff",MUTED="#6e6e73";
 
 const css = `
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap');
   *{box-sizing:border-box;margin:0;padding:0;}
   body{font-family:'Inter',sans-serif;background:${CREAM};color:${G};}
   ::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:${CREAM}}::-webkit-scrollbar-thumb{background:rgba(26,58,42,.3);border-radius:3px}
-  .nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:.9rem 5vw;background:rgba(245,240,232,.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(26,58,42,.1)}
+  .nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:.9rem 5vw;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(26,58,42,.1)}
   .nav-logo{display:flex;align-items:center;gap:.7rem;cursor:pointer}
-  .nav-logo img{height:3rem;width:auto}
-  .nav-logo-text{font-family:'Inter',sans-serif;font-size:1.2rem;color:${G}}
-  .nav-logo-text span{color:#7ab828}
+  .nav-logo img{height:2.6rem;width:auto}
+  .nav-logo-text{font-family:'Inter',sans-serif;font-size:1.25rem;font-weight:800;letter-spacing:-.02em;color:${G}}
   .nav-links{display:flex;gap:1.5rem}
   .nav-link{font-size:.82rem;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:${MUTED};cursor:pointer;border:none;background:none;transition:color .2s;padding:.3rem 0}
   .nav-link:hover{color:${G}}
   .nav-cta{background:${G};color:${LIME};padding:.5rem 1.2rem;border-radius:2rem;font-size:.8rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border:none;cursor:pointer;transition:all .2s}
   .nav-cta:hover{background:#2d5c41;transform:translateY(-1px)}
   .page{padding-top:4.5rem;min-height:100vh}
-  .hero{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 4.5rem)}
+  .hero{background:#fff;display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 4.5rem)}
   .hero-l{display:flex;flex-direction:column;justify-content:center;padding:5vw 4vw 5vw 8vw}
   .hero-h1{font-family:'Inter',sans-serif;font-size:clamp(2.5rem,4.5vw,4.8rem);line-height:1.06;letter-spacing:-.02em;color:${G};margin-bottom:1.2rem}
-  .hero-h1 em{font-style:italic;color:#7ab828}
+  .hero-h1 em{font-style:normal;color:#0b8a4a}
+  .hero-name{font-size:clamp(2.9rem,5.4vw,5.4rem);font-weight:900;color:${G};line-height:1;letter-spacing:-.045em;margin-bottom:.7rem}
   .hero-sub{font-size:1rem;line-height:1.7;color:${MUTED};max-width:42ch;margin-bottom:2rem}
   .hero-btns{display:flex;gap:.8rem;flex-wrap:wrap}
   .btn-primary{background:${G};color:${LIME};padding:.8rem 1.6rem;border-radius:2rem;font-size:.88rem;font-weight:700;border:none;cursor:pointer;transition:all .2s}
@@ -82,24 +82,36 @@ const css = `
   .btn-secondary{background:transparent;color:${G};padding:.8rem 1.6rem;border-radius:2rem;font-size:.88rem;font-weight:600;border:1.5px solid ${G};cursor:pointer;transition:all .2s}
   .btn-secondary:hover{background:${G};color:${LIME}}
   .hero-stats{display:flex;gap:2rem;margin-top:2.5rem;padding-top:2rem;border-top:1px solid rgba(26,58,42,.12)}
-  .stat-n{font-family:'Inter',sans-serif;font-size:2.4rem;color:${G};line-height:1}
-  .stat-n span{color:#7ab828}
+  .stat-n{font-family:'Inter',sans-serif;font-size:2.4rem;font-weight:800;letter-spacing:-.03em;color:${G};line-height:1}
+  .stat-n span{color:#0b8a4a}
   .stat-l{font-size:.76rem;color:${MUTED};margin-top:.25rem}
-  .hero-r{background:${G};display:flex;align-items:flex-end;position:relative;overflow:hidden}
-  .hero-r-inner{padding:2.5rem 2.5rem 3.5rem;position:relative;z-index:2;width:100%}
-  .hero-img{width:100%;height:100%;object-fit:cover;position:absolute;top:0;left:0;opacity:.7}
-  .hero-quote{font-family:'Inter',sans-serif;font-size:clamp(1.3rem,2vw,1.8rem);color:${CREAM};line-height:1.4;font-style:italic;margin-bottom:1.2rem}
-  .hero-quote-attr{font-size:.78rem;color:rgba(245,240,232,.55);letter-spacing:.06em;text-transform:uppercase}
-  .hero-pill{background:rgba(200,240,96,.12);border:1px solid rgba(200,240,96,.25);border-radius:.8rem;padding:1rem 1.2rem;margin-top:1.2rem;max-width:260px}
+  .hero-r{display:flex;align-items:center;padding:2.5rem 5vw 2.5rem 1vw}
+  .strokes{display:grid;grid-template-columns:.62fr 1fr;gap:1.1rem;width:100%;height:min(700px,calc(100vh - 11rem));min-height:540px}
+  .strokes img{width:100%;height:100%;object-fit:cover;display:block;min-height:0}
+  .stroke-stem{border-radius:99rem}
+  .stroke-col{display:grid;grid-template-rows:1.15fr auto .42fr;gap:1.1rem;min-height:0}
+  .stroke-arm{border-radius:4.5rem}
+  .stroke-quote{background:${G};color:#fff;border-radius:2.6rem;padding:1.7rem 2rem}
+  .stroke-lime{background:${LIME};border-radius:99rem;width:62%}
+  .hero-quote{font-size:clamp(1.05rem,1.45vw,1.35rem);font-weight:700;color:#fff;line-height:1.35;letter-spacing:-.01em;margin-bottom:.7rem}
+  .hero-quote-attr{font-size:.78rem;color:rgba(255,255,255,.55);letter-spacing:.06em;text-transform:uppercase}
   .section{padding:5rem 8vw}
   .section.dark{background:${G}}
   .section.warm{background:${WARM}}
-  .section-label{font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#7ab828;margin-bottom:.8rem}
+  .section-label{font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#0b8a4a;margin-bottom:.8rem}
   .section.dark .section-label{color:rgba(200,240,96,.55)}
+  .section-h2 em{font-style:normal!important;color:#0b8a4a}
+  .section.dark .section-h2 em{color:${LIME}}
+  .plan{background:${LIME};padding:5rem 8vw;display:flex;align-items:center;justify-content:space-between;gap:3rem}
+  .plan-t{font-size:clamp(2.6rem,7.4vw,6.6rem);font-weight:900;letter-spacing:-.05em;line-height:1.04;display:inline-grid;justify-items:end;white-space:nowrap}
+  .plan-t .alt{color:rgba(26,58,42,.32)}
+  .plan-t b{color:#0b8a4a;font-weight:900}
+  .plan-s{max-width:30ch;font-size:1.05rem;line-height:1.6;color:${G}}
+  .plan-s button{margin-top:1.4rem}
   .section-h2{font-family:'Inter',sans-serif;font-size:clamp(1.8rem,3vw,3rem);color:${G};line-height:1.15;letter-spacing:-.02em;margin-bottom:1rem}
-  .section.dark .section-h2{color:${CREAM}}
+  .section.dark .section-h2{color:#fff}
   .section-lead{font-size:.95rem;line-height:1.75;color:${MUTED};max-width:58ch;margin-bottom:3rem}
-  .section.dark .section-lead{color:rgba(245,240,232,.6)}
+  .section.dark .section-lead{color:rgba(255,255,255,.6)}
   .accordion{display:flex;flex-direction:column;gap:.8rem;margin-top:1rem}
   .acc-item{background:#fff;border-radius:1.2rem;border:1px solid rgba(26,58,42,.08);overflow:hidden;transition:box-shadow .2s}
   .acc-item.open{box-shadow:0 8px 30px rgba(26,58,42,.1)}
@@ -133,28 +145,29 @@ const css = `
   .stat-card:hover{transform:translateY(-3px)}
   .stat-card.accent{background:${G}}
   .stat-card.accent .ec-n{color:${LIME}}
-  .stat-card.accent .ec-l{color:rgba(245,240,232,.55)}
-  .ec-n{font-family:'Inter',sans-serif;font-size:3.2rem;color:${G};line-height:1}
+  .stat-card.accent .ec-l{color:rgba(255,255,255,.55)}
+  .ec-n{font-family:'Inter',sans-serif;font-size:3.2rem;font-weight:800;letter-spacing:-.04em;color:${G};line-height:1}
   .ec-l{font-size:.78rem;color:${MUTED};margin-top:.4rem;line-height:1.4}
-  .winwin{background:linear-gradient(135deg,#7ab828,${G} 60%);border-radius:1.4rem;padding:2.5rem 3rem;display:flex;align-items:center;gap:3rem;margin-top:2rem}
-  .winwin-text h3{font-family:'Inter',sans-serif;font-size:1.6rem;color:${CREAM};margin-bottom:.7rem;font-style:italic}
-  .winwin-text p{font-size:.87rem;color:rgba(245,240,232,.65);line-height:1.65}
+  .winwin{background:linear-gradient(135deg,#0b8a4a,${G} 60%);border-radius:1.4rem;padding:2.5rem 3rem;display:flex;align-items:center;gap:3rem;margin-top:2rem}
+  .winwin-text h3{font-family:'Inter',sans-serif;font-size:1.6rem;color:#fff;margin-bottom:.7rem}
+  .winwin-text p{font-size:.87rem;color:rgba(255,255,255,.65);line-height:1.65}
   .winwin-badges{display:flex;flex-direction:column;gap:.6rem;flex-shrink:0}
-  .wbadge{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:.5rem;padding:.5rem 1rem;font-size:.8rem;color:${CREAM};font-weight:600;white-space:nowrap}
+  .wbadge{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:.5rem;padding:.5rem 1rem;font-size:.8rem;color:#fff;font-weight:600;white-space:nowrap}
   .kontakt-grid{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
   .kontakt-item{display:flex;align-items:center;gap:1rem;margin-bottom:1.2rem}
-  .kontakt-icon{width:2.5rem;height:2.5rem;background:${G};border-radius:.6rem;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
-  .kontakt-label{font-size:.75rem;color:${MUTED};margin-bottom:.15rem}
+  .kontakt-icon{width:2.5rem;height:2.5rem;background:rgba(255,255,255,.1);border-radius:.6rem;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+  .kontakt-label{font-size:.75rem;color:rgba(255,255,255,.6);margin-bottom:.15rem}
   .kontakt-val{font-weight:600;color:#fff;font-size:.9rem}
-  .kontakt-right{background:${G};border-radius:1.4rem;padding:2.5rem;text-align:center}
-  .kontakt-right h3{font-family:'Inter',sans-serif;font-size:1.8rem;color:${CREAM};margin-bottom:.8rem;font-style:italic}
-  .kontakt-right p{font-size:.88rem;color:rgba(245,240,232,.6);margin-bottom:1.5rem;line-height:1.6}
+  .kontakt-right{background:rgba(255,255,255,.07);border-radius:1.4rem;padding:2.5rem;text-align:center}
+  .kontakt-right h3{font-family:'Inter',sans-serif;font-size:1.8rem;color:#fff;margin-bottom:.8rem}
+  .kontakt-right p{font-size:.88rem;color:rgba(255,255,255,.6);margin-bottom:1.5rem;line-height:1.6}
+  .kontakt-right .btn-primary{background:${LIME};color:${G}}
   .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;border:none;background:none;padding:.4rem}
   .hamburger span{display:block;width:22px;height:2px;background:#1a3a2a;border-radius:2px;transition:transform .25s,opacity .25s}
-  .mob-menu{display:none;position:fixed;top:3.8rem;left:0;right:0;background:#f5f0e8;border-bottom:2px solid rgba(26,58,42,.12);padding:1.2rem 6vw 1.6rem;z-index:200;flex-direction:column;gap:0;box-shadow:0 4px 20px rgba(26,58,42,.1)}
+  .mob-menu{display:none;position:fixed;top:3.8rem;left:0;right:0;background:#f5f5f7;border-bottom:2px solid rgba(26,58,42,.12);padding:1.2rem 6vw 1.6rem;z-index:200;flex-direction:column;gap:0;box-shadow:0 4px 20px rgba(26,58,42,.1)}
   .mob-menu.open{display:flex}
   .mob-link{font-size:.95rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#1a3a2a;cursor:pointer;border:none;background:none;padding:.85rem 0;border-bottom:1px solid rgba(26,58,42,.07);text-align:left;width:100%;transition:color .15s}
-  .mob-link:hover{color:#7ab828}
+  .mob-link:hover{color:#0b8a4a}
   .mob-cta{background:#1a3a2a;color:#c8f060;padding:.85rem;border-radius:2rem;font-size:.9rem;font-weight:700;border:none;cursor:pointer;margin-top:.9rem;width:100%}
   .news-banner{display:flex;align-items:center;gap:.7rem;width:100%;border:none;cursor:pointer;background:${LIME};color:${G};padding:.7rem 5vw;font-family:'Inter',sans-serif;font-size:.86rem;text-align:left}
   .news-banner:hover{background:#d4f57a}
@@ -162,9 +175,9 @@ const css = `
   .news-text{flex:1;line-height:1.35}
   .news-sub{font-weight:500}
   .news-arrow{font-weight:800;font-size:1.05rem;flex-shrink:0}
-  .news-card{margin-top:1.8rem;background:#fff;border:1.5px solid rgba(122,184,40,.35);border-radius:1.2rem;padding:1.3rem 1.4rem;max-width:440px;box-shadow:0 10px 30px rgba(26,58,42,.08)}
+  .news-card{margin-top:1.8rem;background:#fff;border:1.5px solid rgba(11,138,74,.35);border-radius:1.2rem;padding:1.3rem 1.4rem;max-width:440px;box-shadow:0 10px 30px rgba(26,58,42,.08)}
   .news-card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem}
-  .news-card-label{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#7ab828}
+  .news-card-label{font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#0b8a4a}
   .news-card-count{background:${G};color:${LIME};font-size:.72rem;font-weight:700;padding:.25rem .65rem;border-radius:2rem}
   .news-card-title{font-size:1rem;font-weight:700;color:${G}}
   .news-card-date{font-size:1.7rem;font-weight:800;color:${G};letter-spacing:-.02em;line-height:1.15;margin:.15rem 0 .7rem}
@@ -191,8 +204,15 @@ const css = `
     .hero-stats>div{background:#fff;border-radius:.9rem;padding:.8rem .4rem;text-align:center;border:1px solid rgba(26,58,42,.07)}
     .stat-n{font-size:1.6rem}
     .stat-l{font-size:.66rem}
-    .hero-r{min-height:300px!important}
-    .hero-quote{font-size:1.15rem}
+    .hero-r{padding:0 5vw 2.2rem}
+    .strokes{height:440px;min-height:0;gap:.7rem;grid-template-columns:.6fr 1fr}
+    .stroke-col{gap:.7rem;grid-template-rows:1fr auto .3fr}
+    .stroke-arm{border-radius:2.8rem}
+    .stroke-quote{border-radius:1.7rem;padding:1.1rem 1.2rem}
+    .hero-quote{font-size:.95rem}
+    .hero-quote-attr{font-size:.66rem}
+    .plan{flex-direction:column;align-items:flex-start;padding:3rem 5vw;gap:1.5rem}
+    .plan-t{font-size:15.5vw}
     .section-h2{font-size:1.65rem}
     .section-lead{margin-bottom:1.6rem;font-size:.9rem}
     .acc-header{padding:1.1rem 1.2rem}
@@ -216,7 +236,6 @@ const css = `
     .nav-cta{display:none}
     .hamburger{display:flex}
     .hero{grid-template-columns:1fr}
-    .hero-r{min-height:200px}
     .hero-l{padding:2.5rem 5vw}
     .hero-stats{gap:1rem;flex-wrap:wrap}
     .stats-row{grid-template-columns:1fr 1fr}
@@ -226,8 +245,6 @@ const css = `
     .winwin{flex-direction:column;gap:1.2rem;padding:1.5rem}
     .section{padding:2.5rem 5vw}
     .acc-highlights{grid-template-columns:1fr 1fr}
-    .hero-pill{max-width:100%}
-    .hero-r-inner{padding:1.5rem}
     .mob-companies{grid-template-columns:1fr 1fr!important}
   }
   @media(max-width:500px){
@@ -323,7 +340,7 @@ function CompanyGrid() {
     <div>
       <div className="kat-filter">
         {KATEGORIEN.map(k=>(
-          <button key={k} onClick={()=>setAktiv(k)} style={{padding:".35rem .9rem",borderRadius:"2rem",fontSize:".78rem",fontWeight:600,border:"1.5px solid",borderColor:aktiv===k?"#1a3a2a":"rgba(26,58,42,.15)",background:aktiv===k?"#1a3a2a":"#fff",color:aktiv===k?"#c8f060":"#6b6b5a",cursor:"pointer",transition:"all .18s"}}>{k}</button>
+          <button key={k} onClick={()=>setAktiv(k)} style={{padding:".35rem .9rem",borderRadius:"2rem",fontSize:".78rem",fontWeight:600,border:"1.5px solid",borderColor:aktiv===k?"#1a3a2a":"rgba(26,58,42,.15)",background:aktiv===k?"#1a3a2a":"#fff",color:aktiv===k?"#c8f060":"#6e6e73",cursor:"pointer",transition:"all .18s"}}>{k}</button>
         ))}
       </div>
       <div className="mob-companies" style={{display:"grid",gridTemplateColumns:"repeat(3,1fr)",gap:"1rem"}}>
@@ -339,7 +356,7 @@ function CompanyGrid() {
               </div>
               <div style={{fontSize:".8rem",color:MUTED}}>{co.branche}</div>
               {co.web
-                ? <a href={co.web} target="_blank" rel="noopener noreferrer" style={{fontSize:".76rem",fontWeight:600,color:"#7ab828",textDecoration:"none",marginTop:"auto"}}>Website besuchen →</a>
+                ? <a href={co.web} target="_blank" rel="noopener noreferrer" style={{fontSize:".76rem",fontWeight:600,color:"#0b8a4a",textDecoration:"none",marginTop:"auto"}}>Website besuchen →</a>
                 : <span style={{fontSize:".76rem",color:"rgba(26,58,42,.25)",marginTop:"auto"}}>–</span>}
             </div>
           );
@@ -354,9 +371,9 @@ function HomePage({ onAnmeldung, onPage }) {
     <div>
       <div className="hero">
         <div className="hero-l">
-          <div style={{display:"flex",alignItems:"center",gap:".6rem",marginBottom:"1.5rem"}}><div style={{width:"2px",height:"2rem",background:"#7ab828"}}></div><span style={{fontSize:".78rem",fontWeight:700,letterSpacing:".12em",textTransform:"uppercase",color:"#7ab828"}}>Bürstadt · Kreis Bergstraße</span></div>
-          <div style={{fontFamily:"'Inter',sans-serif",fontSize:"clamp(3rem,6vw,6rem)",color:"#7ab828",fontWeight:400,lineHeight:1,marginBottom:".3rem",letterSpacing:"-.03em"}}>FitForFuture</div>
-          <h1 className="hero-h1" style={{fontSize:"clamp(1.4rem,2.5vw,2.5rem)"}}>Mehr als nur <em>Berufsorientierung.</em></h1>
+          <div style={{display:"flex",alignItems:"center",gap:".6rem",marginBottom:"1.5rem"}}><div style={{width:"2px",height:"2rem",background:"#0b8a4a"}}></div><span style={{fontSize:".78rem",fontWeight:700,letterSpacing:".12em",textTransform:"uppercase",color:"#0b8a4a"}}>Bürstadt · Kreis Bergstraße</span></div>
+          <div className="hero-name">FitForFuture</div>
+          <h1 className="hero-h1" style={{fontSize:"clamp(1.35rem,2.1vw,2.1rem)",whiteSpace:"nowrap"}}>Aus kein Plan wird <em>mein Plan.</em></h1>
           <p className="hero-sub">Wir verbinden Schülerinnen und Schüler mit lokalen Unternehmen – praxisnah, auf Augenhöhe und mit echtem Mehrwert.</p>
           <div className="hero-btns">
             <button className="btn-primary" onClick={onAnmeldung}>Jetzt anmelden →</button>
@@ -370,10 +387,16 @@ function HomePage({ onAnmeldung, onPage }) {
           </div>
         </div>
         <div className="hero-r">
-          <img className="hero-img" src="/foto3.jpg" alt="FitForFuture Workshop" />
-          <div className="hero-r-inner">
-            <p className="hero-quote">„Oft muss man nicht wegziehen – der richtige Beruf ist direkt vor der Haustür."</p>
-            <p className="hero-quote-attr">— FitForFuture Gründer</p>
+          <div className="strokes">
+            <img className="stroke-stem" src="/foto1.jpg" alt="Schülerin bearbeitet eine Schieferplatte im Workshop" style={{objectPosition:"52% 40%"}} />
+            <div className="stroke-col">
+              <img className="stroke-arm" src="/ger.jpg" alt="Schüler arbeitet mit einem Ausbilder an der Werkbank" />
+              <div className="stroke-quote">
+                <p className="hero-quote">„Oft muss man nicht wegziehen – der richtige Beruf ist direkt vor der Haustür.“</p>
+                <p className="hero-quote-attr">FitForFuture Gründer</p>
+              </div>
+              <div className="stroke-lime" aria-hidden="true" />
+            </div>
           </div>
         </div>
       </div>
@@ -415,8 +438,8 @@ function HomePage({ onAnmeldung, onPage }) {
             <p className="acc-text">Mentoren aus unserem Netzwerk begleiten Schülerinnen und Schüler über einen längeren Zeitraum individuell – als persönliche Ansprechpartner auf Augenhöhe.</p>
             <p className="acc-text">Sie geben Einblicke in ihren eigenen Werdegang, helfen bei Bewerbungen, Studien- und Berufswahl und stehen bei persönlichen Fragen zur Seite. Denn Mentoring ist mehr als Wissensweitergabe – es ist ein echter Perspektivwechsel.</p>
             <div style={{background:G,borderRadius:"1rem",padding:"1.5rem",marginTop:"1.2rem"}}>
-              <p style={{fontFamily:"'Inter',sans-serif",fontSize:"1.3rem",color:CREAM,fontStyle:"italic",lineHeight:1.5}}>"Du wirst gesehen. Du wirst begleitet. Du bist wichtig."</p>
-              <p style={{fontSize:".78rem",color:"rgba(245,240,232,.45)",marginTop:".5rem",letterSpacing:".06em",textTransform:"uppercase"}}>— FitForFuture Mentoring</p>
+              <p style={{fontFamily:"'Inter',sans-serif",fontSize:"1.3rem",color:"#fff",fontStyle:"italic",lineHeight:1.5}}>"Du wirst gesehen. Du wirst begleitet. Du bist wichtig."</p>
+              <p style={{fontSize:".78rem",color:"rgba(255,255,255,.45)",marginTop:".5rem",letterSpacing:".06em",textTransform:"uppercase"}}>— FitForFuture Mentoring</p>
             </div>
           </AccordionItem>
           <AccordionItem icon="📊" title="Über das Projekt">
@@ -502,6 +525,11 @@ function HomePage({ onAnmeldung, onPage }) {
         </div>
       </div>
 
+      <div className="plan">
+        <div className="plan-t"><span className="alt">Kein Plan.</span><span><b>M</b>ein Plan.</span></div>
+        <div className="plan-s">Probier in drei Workshops aus, was zu dir passt. Wir holen dich an der Schule ab.<br/><button className="btn-primary" onClick={onAnmeldung}>Jetzt anmelden →</button></div>
+      </div>
+
       <div className="section dark" id="sec-kontakt">
         <div className="section-label">Kontakt</div>
         <h2 className="section-h2">Schreib uns <em style={{fontStyle:"italic"}}>einfach</em></h2>
@@ -533,12 +561,12 @@ function HomePage({ onAnmeldung, onPage }) {
         </div>
       </div>
 
-      <div style={{background:"#111",padding:"2rem 8vw",display:"flex",justifyContent:"space-between",alignItems:"center",flexWrap:"wrap",gap:"1rem"}}>
+      <div style={{background:"#12291e",padding:"2rem 8vw",display:"flex",justifyContent:"space-between",alignItems:"center",flexWrap:"wrap",gap:"1rem"}}>
         <div style={{display:"flex",alignItems:"center",gap:".7rem"}}>
-          <img src="/logo.png" alt="Logo" style={{height:"1.8rem"}} />
-          <span style={{fontFamily:"'Inter',sans-serif",color:"#fff",fontSize:"1.1rem"}}>FitForFuture</span>
+          <img src="/logo-f3-dunkel.svg" alt="FitForFuture Logo" style={{height:"2.4rem"}} />
+          <span style={{fontFamily:"'Inter',sans-serif",color:"#fff",fontSize:"1.1rem",fontWeight:800}}>FitForFuture<span style={{display:"block",fontSize:".76rem",fontWeight:600,color:"rgba(255,255,255,.6)",marginTop:".15rem"}}>Aus kein Plan wird <span style={{color:LIME}}>mein Plan.</span></span></span>
         </div>
-        <div style={{fontSize:".78rem",color:"rgba(255,255,255,.35)"}}>© {new Date().getFullYear()} FitForFuture · Bürstadt · Unterstützt durch Bürgerstiftung Bürstadt</div>
+        <div style={{fontSize:".78rem",color:"rgba(255,255,255,.6)"}}>© {new Date().getFullYear()} FitForFuture · Bürstadt · Unterstützt durch Bürgerstiftung Bürstadt</div>
       </div>
     </div>
   );
@@ -608,7 +636,7 @@ function AdminPage({ registrations }) {
         <button onClick={()=>setAuthed(false)} style={{background:"transparent",border:"1px solid rgba(26,58,42,.2)",color:MUTED,padding:".4rem .9rem",borderRadius:".5rem",fontSize:".8rem",cursor:"pointer"}}>Ausloggen</button>
       </div>
       <div style={{display:"grid",gridTemplateColumns:"repeat(4,1fr)",gap:"1rem",marginBottom:"2rem"}}>
-        <div style={{background:G,borderRadius:"1rem",padding:"1.4rem"}}><div style={{fontSize:"2.4rem",color:LIME}}>{allRegs.length}</div><div style={{fontSize:".75rem",color:"rgba(245,240,232,.55)"}}>Anmeldungen</div></div>
+        <div style={{background:G,borderRadius:"1rem",padding:"1.4rem"}}><div style={{fontSize:"2.4rem",color:LIME}}>{allRegs.length}</div><div style={{fontSize:".75rem",color:"rgba(255,255,255,.55)"}}>Anmeldungen</div></div>
         <div style={{background:"#fff",borderRadius:"1rem",padding:"1.4rem",border:"1px solid rgba(26,58,42,.07)"}}><div style={{fontSize:"2.4rem",color:G}}>{[...new Set(allRegs.map(r=>r.klasse))].length}</div><div style={{fontSize:".75rem",color:MUTED}}>Klassen</div></div>
         <div style={{background:"#fff",borderRadius:"1rem",padding:"1.4rem",border:"1px solid rgba(26,58,42,.07)"}}><div style={{fontSize:"2.4rem",color:G}}>{allRegs.reduce((s,r)=>s+(r.companies||"").split(", ").filter(Boolean).length,0)}</div><div style={{fontSize:".75rem",color:MUTED}}>Workshop-Wuensche</div></div>
       </div>
@@ -658,8 +686,8 @@ function Nav({ setPage }) {
     <>
       <nav className="nav">
         <div className="nav-logo" onClick={()=>{setPage("home");setMenuOpen(false);}}>
-          <img src="/logo.png" alt="Logo" />
-          <span className="nav-logo-text">Fit<span>For</span>Future</span>
+          <img src="/logo-f3.svg" alt="Logo" />
+          <span className="nav-logo-text">FitForFuture</span>
         </div>
         <div className="nav-links">
           {links.map(([l,p])=><button key={p} className="nav-link" onClick={()=>go(p)}>{l}</button>)}
@@ -674,12 +702,12 @@ function Nav({ setPage }) {
         </div>
       </nav>
       {menuOpen && (
-        <div style={{position:"fixed",top:"4.5rem",left:0,right:0,background:"rgba(245,240,232,.98)",backdropFilter:"blur(12px)",padding:"1rem 5vw 1.5rem",borderBottom:"1px solid rgba(26,58,42,.1)",zIndex:99,display:"flex",flexDirection:"column",gap:".3rem"}}>
+        <div style={{position:"fixed",top:"4.5rem",left:0,right:0,background:"rgba(255,255,255,.98)",backdropFilter:"blur(12px)",padding:"1rem 5vw 1.5rem",borderBottom:"1px solid rgba(26,58,42,.1)",zIndex:99,display:"flex",flexDirection:"column",gap:".3rem"}}>
           {links.map(([l,p])=>(
             <button key={p} onClick={()=>go(p)} style={{fontSize:".95rem",fontWeight:600,color:"#1a3a2a",padding:".8rem 0",borderBottom:"1px solid rgba(26,58,42,.06)",cursor:"pointer",border:"none",background:"none",textAlign:"left",width:"100%"}}>{l}</button>
           ))}
-          <button onClick={()=>{setPage("anmeldung");setMenuOpen(false);}} style={{fontSize:".95rem",fontWeight:700,color:"#7ab828",padding:".8rem 0",background:"none",border:"none",textAlign:"left",cursor:"pointer"}}>→ Jetzt anmelden</button>
-          <button onClick={()=>{setPage("admin");setMenuOpen(false);}} style={{fontSize:".82rem",color:"#6b6b5a",padding:".5rem 0",background:"none",border:"none",textAlign:"left",cursor:"pointer"}}>Admin</button>
+          <button onClick={()=>{setPage("anmeldung");setMenuOpen(false);}} style={{fontSize:".95rem",fontWeight:700,color:"#0b8a4a",padding:".8rem 0",background:"none",border:"none",textAlign:"left",cursor:"pointer"}}>→ Jetzt anmelden</button>
+          <button onClick={()=>{setPage("admin");setMenuOpen(false);}} style={{fontSize:".82rem",color:"#6e6e73",padding:".5rem 0",background:"none",border:"none",textAlign:"left",cursor:"pointer"}}>Admin</button>
         </div>
       )}
     </>
@@ -713,8 +741,8 @@ export default function App() {
       <style>{css}</style>
       <nav className="nav">
         <div className="nav-logo" onClick={()=>setPage("home")}>
-          <img src="/logo.png" alt="FitForFuture Logo" />
-          <span className="nav-logo-text">Fit<span>For</span>Future</span>
+          <img src="/logo-f3.svg" alt="FitForFuture Logo" />
+          <span className="nav-logo-text">FitForFuture</span>
         </div>
         <div className="nav-links">
           <button className="nav-link" onClick={()=>setPage("home")}>Start</button>

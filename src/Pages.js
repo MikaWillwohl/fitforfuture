@@ -1,19 +1,19 @@
 import React from "react";
 
-const G="#1a3a2a",LIME="#c8f060",CREAM="#f5f0e8",WARM="#e8d8c0",MUTED="#6b6b5a";
+const G="#1a3a2a",LIME="#c8f060",CREAM="#f5f5f7",WARM="#ffffff",MUTED="#6e6e73";
 
 const pageCss = `
   .inner-page{padding-top:4.5rem;min-height:100vh;background:${CREAM}}
   .ip-hero{background:${G};padding:5rem 8vw 4rem;position:relative;overflow:hidden}
-  .ip-hero-deco{position:absolute;top:-80px;right:-80px;width:400px;height:400px;border-radius:50%;border:1px solid rgba(200,240,96,.08)}
+  .ip-hero-deco{position:absolute;top:50%;right:6vw;width:230px;height:322px;transform:translateY(-50%);background:url(/logo-f.svg) center/contain no-repeat}
   .ip-label{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(200,240,96,.6);margin-bottom:1rem}
-  .ip-h1{font-family:'Inter',sans-serif;font-size:clamp(2.5rem,5vw,5rem);color:${CREAM};line-height:1.08;letter-spacing:-.02em;margin-bottom:1.2rem}
-  .ip-h1 em{font-style:italic;color:${LIME}}
-  .ip-lead{font-size:1.05rem;line-height:1.75;color:rgba(245,240,232,.65);max-width:55ch}
+  .ip-h1{font-family:'Inter',sans-serif;font-size:clamp(2.5rem,5vw,5rem);color:#fff;line-height:1.08;letter-spacing:-.02em;margin-bottom:1.2rem}
+  .ip-h1 em{font-style:normal;color:${LIME}}
+  .ip-lead{font-size:1.05rem;line-height:1.75;color:rgba(255,255,255,.65);max-width:55ch}
   .ip-body{padding:4rem 8vw}
   .ip-section{margin-bottom:4rem}
   .ip-section-title{font-family:'Inter',sans-serif;font-size:1.8rem;color:${G};margin-bottom:1rem;line-height:1.2}
-  .ip-section-title em{font-style:italic;color:#7ab828}
+  .ip-section-title em{font-style:normal;color:#0b8a4a}
   .ip-text{font-size:.95rem;line-height:1.8;color:${MUTED};margin-bottom:1rem}
   .ip-text strong{color:${G}}
   .ip-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin:1.5rem 0}
@@ -26,7 +26,7 @@ const pageCss = `
   .ip-card.dark .ip-card-title{color:${LIME}}
   .ip-card.lime .ip-card-title{color:${G}}
   .ip-card-text{font-size:.85rem;line-height:1.65;color:${MUTED}}
-  .ip-card.dark .ip-card-text{color:rgba(245,240,232,.6)}
+  .ip-card.dark .ip-card-text{color:rgba(255,255,255,.6)}
   .ip-photo-row{display:grid;grid-template-columns:1.4fr 1fr;gap:1rem;margin:2rem 0}
   .ip-photo-row img{width:100%;object-fit:cover;border-radius:1.2rem}
   .ip-photo-row img:first-child{height:320px}
@@ -37,16 +37,18 @@ const pageCss = `
   .ip-step-title{font-weight:700;font-size:.9rem;color:${G};margin-bottom:.2rem}
   .ip-step-text{font-size:.82rem;color:${MUTED};line-height:1.5}
   .ip-quote{background:${G};border-radius:1.2rem;padding:2.5rem;margin:2rem 0}
-  .ip-quote-text{font-family:'Inter',sans-serif;font-size:1.6rem;color:${CREAM};font-style:italic;line-height:1.4;margin-bottom:.8rem}
-  .ip-quote-attr{font-size:.78rem;color:rgba(245,240,232,.4);letter-spacing:.06em;text-transform:uppercase}
+  .ip-quote-text{font-family:'Inter',sans-serif;font-size:1.6rem;color:#fff;font-style:italic;line-height:1.4;margin-bottom:.8rem}
+  .ip-quote-attr{font-size:.78rem;color:rgba(255,255,255,.4);letter-spacing:.06em;text-transform:uppercase}
   .ip-highlight-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:2rem 0}
   .ip-hl{background:#fff;border-radius:1rem;padding:1.5rem;text-align:center;border:1px solid rgba(26,58,42,.07)}
-  .ip-hl-n{font-family:'Inter',sans-serif;font-size:3rem;color:${G};line-height:1}
+  .ip-hl-n{font-family:'Inter',sans-serif;font-size:3rem;font-weight:800;letter-spacing:-.04em;color:${G};line-height:1}
   .ip-hl-l{font-size:.78rem;color:${MUTED};margin-top:.3rem}
-  .ip-back{display:inline-flex;align-items:center;gap:.4rem;font-size:.82rem;font-weight:600;color:rgba(245,240,232,.5);cursor:pointer;border:none;background:none;margin-bottom:2rem;letter-spacing:.04em;text-transform:uppercase}
+  .ip-back{display:inline-flex;align-items:center;gap:.4rem;font-size:.82rem;font-weight:600;color:rgba(255,255,255,.5);cursor:pointer;border:none;background:none;margin-bottom:2rem;letter-spacing:.04em;text-transform:uppercase}
   .ip-back:hover{color:${LIME}}
-  .ip-cta{background:${LIME};color:${G};padding:1rem 2.2rem;border-radius:2rem;font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:700;border:none;cursor:pointer;transition:all .2s;margin-top:1rem}
+  .ip-cta{background:${LIME};color:${G};padding:1rem 2.2rem;border-radius:2rem;font-family:'Inter',sans-serif;font-size:1rem;font-weight:700;border:none;cursor:pointer;transition:all .2s;margin-top:1rem}
   .ip-cta:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(200,240,96,.3)}
+  @media(min-width:1001px){.ip-h1,.ip-lead{max-width:calc(100% - 290px)}}
+  @media(max-width:1000px){.ip-hero-deco{display:none}}
   @media(max-width:820px){
     .ip-grid-2,.ip-grid-3,.ip-photo-row,.ip-highlight-row{grid-template-columns:1fr}
     .ip-photo-row img:first-child,.ip-photo-row img:last-child{height:220px}
@@ -78,10 +80,10 @@ export function WorkshopPage({ onBack, onAnmeldung }) {
         </div>
 
         <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gridTemplateRows:"300px 300px",gap:"1rem",margin:"2rem 0"}}>
-          <img src="/STEFF.png" alt="Workshop" style={{width:"100%",height:"100%",objectFit:"contain",borderRadius:"1rem",background:"#f5f0e8",padding:"1rem"}} />
-          <img src="/SPA.png" alt="Workshop" style={{width:"100%",height:"100%",objectFit:"contain",borderRadius:"1rem",background:"#f5f0e8",padding:"1rem"}} />
-          <img src="/VR.png" alt="VR Bank" style={{width:"100%",height:"100%",objectFit:"contain",borderRadius:"1rem",background:"#f5f0e8",padding:"1rem"}} />
-          <img src="/lederer.png" alt="Lederer" style={{width:"100%",height:"100%",objectFit:"contain",borderRadius:"1rem",background:"#f5f0e8",padding:"1rem"}} />
+          <img src="/STEFF.png" alt="Workshop" style={{width:"100%",height:"100%",objectFit:"contain",borderRadius:"1rem",background:"#f5f5f7",padding:"1rem"}} />
+          <img src="/SPA.png" alt="Workshop" style={{width:"100%",height:"100%",objectFit:"contain",borderRadius:"1rem",background:"#f5f5f7",padding:"1rem"}} />
+          <img src="/VR.png" alt="VR Bank" style={{width:"100%",height:"100%",objectFit:"contain",borderRadius:"1rem",background:"#f5f5f7",padding:"1rem"}} />
+          <img src="/lederer.png" alt="Lederer" style={{width:"100%",height:"100%",objectFit:"contain",borderRadius:"1rem",background:"#f5f5f7",padding:"1rem"}} />
         </div>
 
         <div className="ip-section">
