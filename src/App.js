@@ -85,16 +85,11 @@ const css = `
   .stat-n{font-family:'Inter',sans-serif;font-size:2.4rem;font-weight:800;letter-spacing:-.03em;color:${G};line-height:1}
   .stat-n span{color:#0b8a4a}
   .stat-l{font-size:.76rem;color:${MUTED};margin-top:.25rem}
-  .hero-r{display:flex;align-items:center;padding:2.5rem 5vw 2.5rem 1vw}
-  .strokes{display:grid;grid-template-columns:.62fr 1fr;gap:1.1rem;width:100%;height:min(700px,calc(100vh - 11rem));min-height:540px}
-  .strokes img{width:100%;height:100%;object-fit:cover;display:block;min-height:0}
-  .stroke-stem{border-radius:99rem}
-  .stroke-col{display:grid;grid-template-rows:1.15fr auto .42fr;gap:1.1rem;min-height:0}
-  .stroke-arm{border-radius:4.5rem}
-  .stroke-quote{background:${G};color:#fff;border-radius:2.6rem;padding:1.7rem 2rem}
-  .stroke-lime{background:${LIME};border-radius:99rem;width:62%}
-  .hero-quote{font-size:clamp(1.05rem,1.45vw,1.35rem);font-weight:700;color:#fff;line-height:1.35;letter-spacing:-.01em;margin-bottom:.7rem}
-  .hero-quote-attr{font-size:.78rem;color:rgba(255,255,255,.55);letter-spacing:.06em;text-transform:uppercase}
+  .hero-r{display:flex;flex-direction:column;padding:2.5rem 5vw 2.5rem 1vw}
+  .hero-photo{width:100%;flex:1;min-height:420px;height:0;object-fit:cover;display:block;border-radius:1.25rem}
+  .hero-cap{padding:1.3rem .2rem 0}
+  .hero-quote{font-size:clamp(1.05rem,1.45vw,1.35rem);font-weight:700;color:${G};line-height:1.35;letter-spacing:-.01em;margin-bottom:.4rem}
+  .hero-quote-attr{font-size:.85rem;color:${MUTED}}
   .section{padding:5rem 8vw}
   .section.dark{background:${G}}
   .section.warm{background:${WARM}}
@@ -205,12 +200,8 @@ const css = `
     .stat-n{font-size:1.6rem}
     .stat-l{font-size:.66rem}
     .hero-r{padding:0 5vw 2.2rem}
-    .strokes{height:440px;min-height:0;gap:.7rem;grid-template-columns:.6fr 1fr}
-    .stroke-col{gap:.7rem;grid-template-rows:1fr auto .3fr}
-    .stroke-arm{border-radius:2.8rem}
-    .stroke-quote{border-radius:1.7rem;padding:1.1rem 1.2rem}
+    .hero-photo{flex:none;height:auto;min-height:0;aspect-ratio:4/3}
     .hero-quote{font-size:.95rem}
-    .hero-quote-attr{font-size:.66rem}
     .plan{flex-direction:column;align-items:flex-start;padding:3rem 5vw;gap:1.5rem}
     .plan-t{font-size:15.5vw}
     .section-h2{font-size:1.65rem}
@@ -387,16 +378,10 @@ function HomePage({ onAnmeldung, onPage }) {
           </div>
         </div>
         <div className="hero-r">
-          <div className="strokes">
-            <img className="stroke-stem" src="/foto1.jpg" alt="Schülerin bearbeitet eine Schieferplatte im Workshop" style={{objectPosition:"52% 40%"}} />
-            <div className="stroke-col">
-              <img className="stroke-arm" src="/ger.jpg" alt="Schüler arbeitet mit einem Ausbilder an der Werkbank" />
-              <div className="stroke-quote">
-                <p className="hero-quote">„Oft muss man nicht wegziehen – der richtige Beruf ist direkt vor der Haustür.“</p>
-                <p className="hero-quote-attr">FitForFuture Gründer</p>
-              </div>
-              <div className="stroke-lime" aria-hidden="true" />
-            </div>
+          <img className="hero-photo" src="/ger.jpg" alt="Schüler arbeitet mit einem Ausbilder an der Werkbank" />
+          <div className="hero-cap">
+            <p className="hero-quote">„Oft muss man nicht wegziehen – der richtige Beruf ist direkt vor der Haustür.“</p>
+            <p className="hero-quote-attr">FitForFuture Gründer</p>
           </div>
         </div>
       </div>
